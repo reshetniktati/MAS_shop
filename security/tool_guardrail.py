@@ -18,9 +18,7 @@ from models import (
 
 # Дозволи відповідно до principle of least privilege.
 TOOL_PERMISSIONS = {
-    "triage": frozenset({
-        "search_faq",
-    }),
+    "triage": frozenset(),
     "orders": frozenset({
         "check_order_status",
         "search_faq",

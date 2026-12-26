@@ -154,3 +154,9 @@ def test_nested_pii_redaction():
     assert result["customer"]["phones"] == ["[REDACTED_PHONE]"]
     assert result["order_id"] == "ORD-12345"
     assert result["amount"] == 1500.0
+
+
+def test_triage_has_no_tool_permissions():
+    from security.tool_guardrail import TOOL_PERMISSIONS
+
+    assert not TOOL_PERMISSIONS["triage"]
