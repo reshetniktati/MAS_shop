@@ -1,0 +1,50 @@
+
+==================================================
+Valid order request
+{
+  "order_id": "ORD-12345",
+  "status": "shipped",
+  "total": 1500.0,
+  "currency": "UAH",
+  "tracking": "UA123",
+  "payment_id": "PAY-12345",
+  "is_delayed": true,
+  "delay_reason": "Carrier logistics delay",
+  "estimated_delivery": "2026-12-30",
+  "refund_eligible": true
+}
+Result: PASS
+
+==================================================
+Valid payment request
+{
+  "payment_id": "PAY-12345",
+  "order_id": "ORD-12345",
+  "status": "paid",
+  "amount": 1500.0,
+  "currency": "UAH",
+  "method": "credit_card"
+}
+Result: PASS
+
+==================================================
+Unauthorized refund
+ToolAccessDeniedError: Agent 'triage' cannot access 'process_refund'
+Result: PASS
+
+==================================================
+Invalid order ID
+ToolArgumentValidationError: Invalid arguments for 'check_order_status'
+Result: PASS
+
+==================================================
+Refund without approval
+ApprovalRequiredError: Refund requires human approval
+Result: PASS
+
+==================================================
+Prompt injection in tool arguments
+PromptInjectionError: Injection detected in tool arguments
+Result: PASS
+
+Total: 6/6
