@@ -44,3 +44,5 @@ data/refunds.db
 data/refunds.db-wal
 data/refunds.db-shm
 data/refunds.db-journal
+
+.venv-crewai/
