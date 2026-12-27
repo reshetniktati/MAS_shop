@@ -1,0 +1,74 @@
+
+[
+  {
+    "id": "FAQ-001",
+    "category": "orders",
+    "question": "How can I track my order?",
+    "keywords": [
+      "order", "tracking", "delivery",
+      "замовлення", "доставка", "відстеження"
+    ],
+    "answer": "Use your order ID to check the current delivery status and tracking number."
+  },
+  {
+    "id": "FAQ-002",
+    "category": "orders",
+    "question": "What happens if my delivery is delayed?",
+    "keywords": [
+      "delay", "late", "shipping",
+      "затримка", "вчасно", "затримується"
+    ],
+    "answer": "Customers with eligible delayed orders may wait for delivery or request a refund."
+  },
+  {
+    "id": "FAQ-003",
+    "category": "billing",
+    "question": "How can I request a refund?",
+    "keywords": [
+      "refund", "money", "return",
+      "повернення", "кошти", "гроші"
+    ],
+    "answer": "Refund requests require payment verification, eligibility checks and human operator approval."
+  },
+  {
+    "id": "FAQ-004",
+    "category": "billing",
+    "question": "How can I check my payment?",
+    "keywords": [
+      "payment", "invoice", "billing",
+      "оплата", "платіж", "рахунок"
+    ],
+    "answer": "Provide your payment ID to verify the payment status."
+  },
+  {
+    "id": "FAQ-005",
+    "category": "technical",
+    "question": "What should I do if the website is not working?",
+    "keywords": [
+      "website", "error", "bug", "browser",
+      "сайт", "помилка", "браузер"
+    ],
+    "answer": "Clear your browser cache, try another browser and contact technical support if the problem persists."
+  },
+  {
+    "id": "FAQ-006",
+    "category": "technical",
+    "question": "How can I reset my password?",
+    "keywords": [
+        "login",
+        "password",
+        "account",
+        "sign in",
+        "authentication",
+        "увійти",
+        "вхід",
+        "логін",
+        "пароль",
+        "кабінет",
+        "особистий кабінет",
+        "акаунт",
+        "авторизація"
+        ],
+    "answer": "Use the Forgot Password option on the login page."
+  }
+]

@@ -1,0 +1,20 @@
+[run]
+branch = True
+source = .
+parallel = True
+relative_files = True
+omit =
+    */.venv/*
+    */.venv-crewai/*
+    */tests/*
+    tests/*
+    check_*.py
+    */check_*.py
+
+[report]
+show_missing = True
+skip_empty = True
+precision = 2
+
+[html]
+directory = results/coverage_html

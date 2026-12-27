@@ -1,0 +1,148 @@
+{
+  "langgraph": {
+    "file_count": 7,
+    "total_lines": 1201,
+    "code_lines": 872,
+    "blank_lines": 217,
+    "comment_lines": 87,
+    "documentation_lines": 25,
+    "files": [
+      {
+        "file": "agents/base.py",
+        "total_lines": 187,
+        "code_lines": 148,
+        "blank_lines": 34,
+        "comment_lines": 3,
+        "documentation_lines": 2
+      },
+      {
+        "file": "agents/billing.py",
+        "total_lines": 22,
+        "code_lines": 16,
+        "blank_lines": 5,
+        "comment_lines": 0,
+        "documentation_lines": 1
+      },
+      {
+        "file": "agents/orders.py",
+        "total_lines": 22,
+        "code_lines": 16,
+        "blank_lines": 5,
+        "comment_lines": 0,
+        "documentation_lines": 1
+      },
+      {
+        "file": "agents/supervisor.py",
+        "total_lines": 57,
+        "code_lines": 38,
+        "blank_lines": 17,
+        "comment_lines": 0,
+        "documentation_lines": 2
+      },
+      {
+        "file": "agents/tech.py",
+        "total_lines": 22,
+        "code_lines": 16,
+        "blank_lines": 5,
+        "comment_lines": 0,
+        "documentation_lines": 1
+      },
+      {
+        "file": "workflows/langgraph_workflow.py",
+        "total_lines": 840,
+        "code_lines": 610,
+        "blank_lines": 136,
+        "comment_lines": 77,
+        "documentation_lines": 17
+      },
+      {
+        "file": "workflows/state.py",
+        "total_lines": 51,
+        "code_lines": 28,
+        "blank_lines": 15,
+        "comment_lines": 7,
+        "documentation_lines": 1
+      }
+    ]
+  },
+  "crewai": {
+    "file_count": 8,
+    "total_lines": 1980,
+    "code_lines": 1394,
+    "blank_lines": 467,
+    "comment_lines": 102,
+    "documentation_lines": 17,
+    "files": [
+      {
+        "file": "crewai_mas/agents.py",
+        "total_lines": 141,
+        "code_lines": 104,
+        "blank_lines": 31,
+        "comment_lines": 3,
+        "documentation_lines": 3
+      },
+      {
+        "file": "crewai_mas/hitl.py",
+        "total_lines": 315,
+        "code_lines": 233,
+        "blank_lines": 66,
+        "comment_lines": 15,
+        "documentation_lines": 1
+      },
+      {
+        "file": "crewai_mas/state.py",
+        "total_lines": 57,
+        "code_lines": 38,
+        "blank_lines": 19,
+        "comment_lines": 0,
+        "documentation_lines": 0
+      },
+      {
+        "file": "crewai_mas/tasks.py",
+        "total_lines": 359,
+        "code_lines": 254,
+        "blank_lines": 91,
+        "comment_lines": 12,
+        "documentation_lines": 2
+      },
+      {
+        "file": "crewai_mas/tool_execution.py",
+        "total_lines": 243,
+        "code_lines": 186,
+        "blank_lines": 52,
+        "comment_lines": 4,
+        "documentation_lines": 1
+      },
+      {
+        "file": "crewai_mas/tools.py",
+        "total_lines": 208,
+        "code_lines": 153,
+        "blank_lines": 44,
+        "comment_lines": 6,
+        "documentation_lines": 5
+      },
+      {
+        "file": "crewai_mas/tracing.py",
+        "total_lines": 39,
+        "code_lines": 31,
+        "blank_lines": 7,
+        "comment_lines": 0,
+        "documentation_lines": 1
+      },
+      {
+        "file": "crewai_mas/workflow.py",
+        "total_lines": 618,
+        "code_lines": 395,
+        "blank_lines": 157,
+        "comment_lines": 62,
+        "documentation_lines": 4
+      }
+    ]
+  },
+  "comparison": {
+    "langgraph_loc": 872,
+    "crewai_loc": 1394,
+    "difference": 522,
+    "difference_percent": 59.86
+  }
+}

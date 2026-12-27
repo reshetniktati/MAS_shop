@@ -5,6 +5,7 @@ import json
 from typing import Any, Type
 
 from crewai.tools import BaseTool
+from crewai_mas.tracing import crewai_trace
 from pydantic import BaseModel, PrivateAttr
 
 from errors import (
@@ -51,6 +52,11 @@ class SecureMCPTool(BaseTool):
         self._mcp_client = mcp_client
         self._audit_log = audit_log
 
+
+    @crewai_trace(
+    name="CrewAI MCP Tool",
+    run_type="tool",
+    )
     async def execute(
         self,
         arguments: dict[str, Any],

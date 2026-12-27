@@ -1,0 +1,24 @@
+
+{
+  "PAY-12345": {
+    "order_id": "ORD-12345",
+    "status": "paid",
+    "amount": 1500.0,
+    "currency": "UAH",
+    "method": "credit_card"
+  },
+  "PAY-67890": {
+    "order_id": "ORD-67890",
+    "status": "paid",
+    "amount": 890.0,
+    "currency": "UAH",
+    "method": "credit_card"
+  },
+  "PAY-11111": {
+    "order_id": "ORD-11111",
+    "status": "pending",
+    "amount": 2500.0,
+    "currency": "UAH",
+    "method": "bank_transfer"
+  }
+}

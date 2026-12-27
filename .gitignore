@@ -46,3 +46,22 @@ data/refunds.db-shm
 data/refunds.db-journal
 
 .venv-crewai/
+
+# Demo refund databases
+data/demo_*.db
+data/demo_*.db-*
+
+# CrewAI runtime
+.crewai/
+
+# Generated coverage HTML reports
+results/coverage_html/
+results/combined_coverage_html/
+
+# SQLite temporary files
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal

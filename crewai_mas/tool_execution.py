@@ -9,32 +9,12 @@ from errors import ApprovalRequiredError
 from mcp_client import EcommerceMCPClient
 
 from crewai_mas.state import CrewSupportState
+from crewai_mas.tracing import crewai_trace
 
 from security.output_guardrail import sanitize_output
-
-
-def has_explicit_refund_intent(
-    user_input: str,
-) -> bool:
-    """Recognize explicit refund commands for the demo."""
-
-    normalized = user_input.casefold().strip()
-    normalized = normalized.rstrip(".!")
-
-    return normalized in {
-        "хочу повернути гроші",
-        "хочу повернути кошти",
-        "поверніть мені гроші",
-        "поверніть кошти",
-        "i want a refund",
-        "please refund my order",
-    } or bool(
-        re.fullmatch(
-            r"хочу повернути (гроші|кошти) "
-            r"за замовлення ord-\d{5}",
-            normalized,
-        )
-    )
+from security.refund_consent import (
+    has_explicit_refund_intent,
+)
 
 
 class RequiredToolExecutor:
@@ -117,6 +97,9 @@ class RequiredToolExecutor:
             arguments=arguments,
         )
 
+    @crewai_trace(
+        name="CrewAI Required Tool Executor",
+    )
     def execute_required_tools(
         self,
         state: CrewSupportState,

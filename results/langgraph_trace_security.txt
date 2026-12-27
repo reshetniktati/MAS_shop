@@ -1,0 +1,20 @@
+/Users/tetianareshetnik/Desktop/MAS_shop/check_trace_security.py:67: LangSmithDeprecationWarning: read_run() is deprecated and will be removed after Feb 15, 2027. Use client.runs.retrieve() instead. On Client it is async: await it. In sync code, keep the same Client and run the migrated calls once with asyncio.run(). It returns only the fields in selects=[...]: include "ID" and every field you read. See https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs#runs-retrieve for the migration guide.
+  run = client.read_run(run_id)
+============================================================
+LANGSMITH TRACE SECURITY VERIFICATION
+============================================================
+PASS: Email protected
+PASS: Phone protected
+PASS: API key protected
+PASS: Password protected
+PASS: Approval token protected
+PASS: Order ID preserved
+PASS: Payment ID preserved
+PASS: Agent name preserved
+PASS: Token metrics preserved
+PASS: Workflow status preserved
+PASS: Trace completed
+PASS: Trace has no errors
+------------------------------------------------------------
+Trace ID: 01a2b6bf-3572-7b1b-8dae-7ad283e6f2f1
+Total: 12/12

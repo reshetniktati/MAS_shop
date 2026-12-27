@@ -30,10 +30,14 @@ from crewai_mas.state import (
 
 from crewai_mas.tool_execution import (
     RequiredToolExecutor,
+)
+
+from security.refund_consent import (
     has_explicit_refund_intent,
 )
 
 from crewai_mas.hitl import CrewAIRefundHandler
+from crewai_mas.tracing import crewai_trace
 
 
 MAX_HISTORY_MESSAGES = 20
@@ -312,6 +316,8 @@ class CrewAIWorkflow:
     # Main execution
     # ==========================================
 
+    @crewai_trace(name="CrewAI Customer Support")
+
     def run(
         self,
         user_input: str,
@@ -556,6 +562,7 @@ class CrewAIWorkflow:
     # Human-in-the-Loop resume
     # ==========================================
 
+    @crewai_trace(name="CrewAI Human Approval")
     def resume(
         self,
         thread_id: str,

@@ -4,6 +4,9 @@ import json
 from typing import Literal
 
 from crewai import Agent, Task, Crew, Process
+from crewai_mas.tracing import crewai_trace
+
+from benchmarks.token_usage import record_crewai_usage
 
 from pydantic import (
     BaseModel,
@@ -266,7 +269,7 @@ def create_single_agent_crew(
         tracing=False,
     )
 
-
+@crewai_trace(name="CrewAI Triage Agent")
 def run_triage(
     agent: Agent,
     user_input: str,
@@ -286,6 +289,11 @@ def run_triage(
 
     result = crew.kickoff()
 
+    record_crewai_usage(
+        source="crewai.triage",
+        usage=result.token_usage,
+    )
+
     if result.pydantic is None:
         raise ValueError(
             "Missing structured routing output"
@@ -302,6 +310,7 @@ def run_triage(
     )
 
 
+@crewai_trace(name="CrewAI Specialist Agent")
 def run_specialist(
     agent: Agent,
     agent_name: str,
@@ -326,6 +335,11 @@ def run_specialist(
     )
 
     result = crew.kickoff()
+
+    record_crewai_usage(
+        source=f"crewai.{agent_name}",
+        usage=result.token_usage,
+    )
 
     if result.pydantic is None:
         raise ValueError(

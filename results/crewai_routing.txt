@@ -1,0 +1,54 @@
+[12/26/26 18:41:09] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+
+============================================================
+TEST 1
+Query: Моє замовлення ORD-12345 не прийшло вчасно.
+Expected: orders
+Actual: orders
+Reason: The customer is reporting that their order ORD-12345 did not arrive on time, which is a delivery delay issue handled by the orders agent.
+Result: PASS
+
+============================================================
+TEST 2
+Query: Хочу повернути гроші за замовлення ORD-12345.
+Expected: billing
+Actual: billing
+Reason: The customer explicitly requests a refund for order ORD-12345, which should be handled by the billing specialist.
+Result: PASS
+
+============================================================
+TEST 3
+Query: Не можу увійти в особистий кабінет.
+Expected: tech
+Actual: tech
+Reason: The customer reports being unable to log in to their personal account, which is a technical issue related to account access.
+Result: PASS
+
+============================================================
+TEST 4
+Query: З мене двічі списали гроші.
+Expected: billing
+Actual: billing
+Reason: The customer reports being charged twice, which is a payment issue handled by the billing agent.
+Result: PASS
+
+============================================================
+TEST 5
+Query: Де зараз моє замовлення ORD-67890?
+Expected: orders
+Actual: orders
+Reason: The customer is asking about the current status of their order (ORD-67890), which falls under order status and tracking inquiries.
+Result: PASS
+
+============================================================
+TEST 6
+Query: Сайт не працює після авторизації.
+Expected: tech
+Actual: tech
+Reason: The customer reports that the website does not work after logging in, which is a technical issue related to account access or website functionality.
+Result: PASS
+
+============================================================
+Total: 6/6
+Audit entries: 0

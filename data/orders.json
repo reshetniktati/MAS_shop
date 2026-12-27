@@ -1,0 +1,36 @@
+
+{
+  "ORD-12345": {
+    "status": "shipped",
+    "total": 1500.0,
+    "currency": "UAH",
+    "tracking": "UA123",
+    "payment_id": "PAY-12345",
+    "is_delayed": true,
+    "delay_reason": "Carrier logistics delay",
+    "estimated_delivery": "2026-12-30",
+    "refund_eligible": true
+  },
+  "ORD-67890": {
+    "status": "delivered",
+    "total": 890.0,
+    "currency": "UAH",
+    "tracking": "UA456",
+    "payment_id": "PAY-67890",
+    "is_delayed": false,
+    "delay_reason": null,
+    "estimated_delivery": null,
+    "refund_eligible": true
+  },
+  "ORD-11111": {
+    "status": "pending",
+    "total": 2500.0,
+    "currency": "UAH",
+    "tracking": null,
+    "payment_id": "PAY-11111",
+    "is_delayed": false,
+    "delay_reason": null,
+    "estimated_delivery": null,
+    "refund_eligible": false
+  }
+}

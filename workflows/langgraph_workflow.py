@@ -27,6 +27,12 @@ from security.refund_authorization import (
 
 from workflows.state import SupportState
 
+from security.refund_consent import (
+    has_explicit_refund_intent,
+)
+
+from tracing import secure_tracing_context
+
 class EcommerceSupportWorkflow:
     """LangGraph multi-agent customer support workflow."""
 
@@ -155,6 +161,24 @@ class EcommerceSupportWorkflow:
 
         order_id = state.get("order_id")
         reason = state.get("refund_reason")
+
+        if not has_explicit_refund_intent(
+            state.get("user_input", "")
+        ):
+            return {
+                "refund_requested": False,
+                "refund_reason": None,
+                "refund_status": "not_requested",
+                "approval_request": None,
+                "approval_decision": None,
+                "human_approved": None,
+                "refund_result": None,
+                "error": "CUSTOMER_CONSENT_REQUIRED",
+                "response": (
+                    "Для оформлення повернення коштів "
+                    "потрібне ваше явне підтвердження."
+                ),
+            }
 
         if not order_id or not reason:
             return {
@@ -763,12 +787,13 @@ class EcommerceSupportWorkflow:
                 "Workflow has a pending operation"
             )
 
-        return await self.graph.ainvoke(
-            {
-                "user_input": user_input,
-            },
-            config=config,
-        )
+        with secure_tracing_context("langgraph"):
+            return await self.graph.ainvoke(
+                {
+                    "user_input": user_input,
+                },
+                config=config,
+            )
 
     # ==========================================
     # Resume Human Approval
@@ -806,9 +831,10 @@ class EcommerceSupportWorkflow:
                 "Approval request ID mismatch"
             )
 
-        return await self.graph.ainvoke(
-            Command(
-                resume=validated_decision.model_dump()
-            ),
-            config=config,
-        )
+        with secure_tracing_context("langgraph"):
+            return await self.graph.ainvoke(
+                Command(
+                    resume=validated_decision.model_dump()
+                ),
+                config=config,
+            )

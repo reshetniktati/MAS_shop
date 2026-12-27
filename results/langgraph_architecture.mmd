@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guardrail(input_guardrail)
+	supervisor(supervisor)
+	orders(orders)
+	billing(billing)
+	tech(tech)
+	prepare_refund(prepare_refund)
+	human_approval(human_approval)
+	execute_refund(execute_refund)
+	output_guardrail(output_guardrail)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guardrail;
+	billing -.-> output_guardrail;
+	billing -.-> prepare_refund;
+	execute_refund --> output_guardrail;
+	human_approval -.-> execute_refund;
+	human_approval -.-> output_guardrail;
+	input_guardrail -.-> output_guardrail;
+	input_guardrail -.-> supervisor;
+	orders --> output_guardrail;
+	prepare_refund -.-> human_approval;
+	prepare_refund -.-> output_guardrail;
+	supervisor -.-> billing;
+	supervisor -.-> orders;
+	supervisor -.-> tech;
+	tech --> output_guardrail;
+	output_guardrail --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

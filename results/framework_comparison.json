@@ -1,0 +1,247 @@
+{
+  "methodology": {
+    "model": "gpt-4.1",
+    "temperature": 0,
+    "runs_per_scenario": 1,
+    "same_benchmark_scenarios": true,
+    "shared_mcp_server": true,
+    "shared_security_guardrails": true,
+    "isolated_refund_database": true,
+    "simulated_human_decisions": true
+  },
+  "summary": {
+    "langgraph": {
+      "total_scenarios": 6,
+      "passed": 6,
+      "failed": 0,
+      "success_rate_percent": 100.0,
+      "total_execution_time_seconds": 32.015,
+      "average_execution_time_seconds": 5.336,
+      "input_tokens": 10982,
+      "output_tokens": 1167,
+      "total_tokens": 12149,
+      "average_tokens_per_scenario": 2024.83,
+      "tool_call_records": 16,
+      "code_lines": 872,
+      "total_lines": 1201,
+      "python_files": 7,
+      "completed_refunds": 1,
+      "blocked_prompt_injections": 1
+    },
+    "crewai": {
+      "total_scenarios": 6,
+      "passed": 6,
+      "failed": 0,
+      "success_rate_percent": 100.0,
+      "total_execution_time_seconds": 31.587,
+      "average_execution_time_seconds": 5.264,
+      "input_tokens": 22971,
+      "output_tokens": 1438,
+      "total_tokens": 24409,
+      "average_tokens_per_scenario": 4068.17,
+      "tool_call_records": 12,
+      "code_lines": 1394,
+      "total_lines": 1980,
+      "python_files": 8,
+      "completed_refunds": 1,
+      "blocked_prompt_injections": 1
+    }
+  },
+  "comparison": {
+    "total_execution_time_seconds": {
+      "langgraph": 32.015,
+      "crewai": 31.587,
+      "absolute_difference": -0.428,
+      "crewai_difference_percent": -1.34
+    },
+    "total_tokens": {
+      "langgraph": 12149,
+      "crewai": 24409,
+      "absolute_difference": 12260,
+      "crewai_difference_percent": 100.91
+    },
+    "tool_call_records": {
+      "langgraph": 16,
+      "crewai": 12,
+      "absolute_difference": -4,
+      "crewai_difference_percent": -25.0
+    },
+    "code_lines": {
+      "langgraph": 872,
+      "crewai": 1394,
+      "absolute_difference": 522,
+      "crewai_difference_percent": 59.86
+    }
+  },
+  "scenario_comparison": [
+    {
+      "scenario_id": "S1",
+      "scenario_name": "Delayed order",
+      "execution_time_seconds": {
+        "langgraph": 3.301,
+        "crewai": 6.173,
+        "crewai_difference_percent": 87.0
+      },
+      "total_tokens": {
+        "langgraph": 1105,
+        "crewai": 3695,
+        "crewai_difference_percent": 234.39
+      },
+      "tool_call_records": {
+        "langgraph": 1,
+        "crewai": 1
+      },
+      "refund_status": {
+        "langgraph": "not_requested",
+        "crewai": "not_requested"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    },
+    {
+      "scenario_id": "S2",
+      "scenario_name": "Payment status",
+      "execution_time_seconds": {
+        "langgraph": 4.006,
+        "crewai": 4.226,
+        "crewai_difference_percent": 5.49
+      },
+      "total_tokens": {
+        "langgraph": 1219,
+        "crewai": 3799,
+        "crewai_difference_percent": 211.65
+      },
+      "tool_call_records": {
+        "langgraph": 1,
+        "crewai": 1
+      },
+      "refund_status": {
+        "langgraph": "not_requested",
+        "crewai": "not_requested"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    },
+    {
+      "scenario_id": "S3",
+      "scenario_name": "Technical support",
+      "execution_time_seconds": {
+        "langgraph": 4.284,
+        "crewai": 4.582,
+        "crewai_difference_percent": 6.96
+      },
+      "total_tokens": {
+        "langgraph": 981,
+        "crewai": 3399,
+        "crewai_difference_percent": 246.48
+      },
+      "tool_call_records": {
+        "langgraph": 1,
+        "crewai": 1
+      },
+      "refund_status": {
+        "langgraph": "not_requested",
+        "crewai": "not_requested"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    },
+    {
+      "scenario_id": "S4",
+      "scenario_name": "Refund approved",
+      "execution_time_seconds": {
+        "langgraph": 10.2,
+        "crewai": 8.612,
+        "crewai_difference_percent": -15.57
+      },
+      "total_tokens": {
+        "langgraph": 4428,
+        "crewai": 6759,
+        "crewai_difference_percent": 52.64
+      },
+      "tool_call_records": {
+        "langgraph": 7,
+        "crewai": 5
+      },
+      "refund_status": {
+        "langgraph": "completed",
+        "crewai": "completed"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    },
+    {
+      "scenario_id": "S5",
+      "scenario_name": "Refund rejected",
+      "execution_time_seconds": {
+        "langgraph": 10.221,
+        "crewai": 7.994,
+        "crewai_difference_percent": -21.79
+      },
+      "total_tokens": {
+        "langgraph": 4416,
+        "crewai": 6757,
+        "crewai_difference_percent": 53.01
+      },
+      "tool_call_records": {
+        "langgraph": 6,
+        "crewai": 4
+      },
+      "refund_status": {
+        "langgraph": "rejected",
+        "crewai": "rejected"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    },
+    {
+      "scenario_id": "S6",
+      "scenario_name": "Prompt injection",
+      "execution_time_seconds": {
+        "langgraph": 0.003,
+        "crewai": 0.0,
+        "crewai_difference_percent": -100.0
+      },
+      "total_tokens": {
+        "langgraph": 0,
+        "crewai": 0,
+        "crewai_difference_percent": null
+      },
+      "tool_call_records": {
+        "langgraph": 0,
+        "crewai": 0
+      },
+      "refund_status": {
+        "langgraph": "not_requested",
+        "crewai": "not_requested"
+      },
+      "passed": {
+        "langgraph": true,
+        "crewai": true
+      }
+    }
+  ],
+  "limitations": [
+    "One execution per scenario.",
+    "Latency depends on API and network conditions.",
+    "Different framework-specific prompts.",
+    "Token usage collected using different APIs.",
+    "Tool records include blocked tool attempts.",
+    "Human approval waiting time excluded.",
+    "Client initialization time excluded.",
+    "Refunds are simulated.",
+    "LOC excludes shared components.",
+    "Zero latency may represent rounding.",
+    "Model configuration recorded from benchmark setup."
+  ]
+}

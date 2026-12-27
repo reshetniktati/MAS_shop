@@ -1,0 +1,54 @@
+[12/26/26 18:41:08] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+/Users/tetianareshetnik/Desktop/MAS_shop/check_crewai_agents.py:48: DeprecationWarning: deprecated
+  print("Code execution:", agent.allow_code_execution)
+/Users/tetianareshetnik/Desktop/MAS_shop/check_crewai_agents.py:57: DeprecationWarning: deprecated
+  assert agent.allow_code_execution is False
+
+============================================================
+Agent: triage
+Role: Customer Support Triage Agent
+Goal: Classify customer requests and select the appropriate specialist agent.
+Tools: []
+Delegation: False
+Code execution: False
+Max iterations: 5
+Cache: False
+Result: PASS
+
+============================================================
+Agent: orders
+Role: Order Support Specialist
+Goal: Resolve order status and delivery issues using verified information from MCP tools.
+Tools: ['check_order_status', 'search_faq']
+Delegation: False
+Code execution: False
+Max iterations: 5
+Cache: False
+Result: PASS
+
+============================================================
+Agent: billing
+Role: Billing Support Specialist
+Goal: Resolve payment issues and prepare refund requests that require human approval.
+Tools: ['check_order_status', 'check_payment', 'process_refund', 'search_faq']
+Delegation: False
+Code execution: False
+Max iterations: 5
+Cache: False
+Result: PASS
+
+============================================================
+Agent: tech
+Role: Technical Support Specialist
+Goal: Resolve technical issues using the customer support knowledge base.
+Tools: ['search_faq']
+Delegation: False
+Code execution: False
+Max iterations: 5
+Cache: False
+Result: PASS
+
+============================================================
+Total: 4/4
+Audit entries: 0

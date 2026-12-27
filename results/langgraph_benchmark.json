@@ -1,0 +1,276 @@
+{
+  "framework": "langgraph",
+  "total_scenarios": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "framework": "langgraph",
+      "scenario_id": "S1",
+      "scenario_name": "Delayed order",
+      "messages_count": 1,
+      "execution_time_seconds": 3.301,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 932,
+        "output_tokens": 173,
+        "total_tokens": 1105,
+        "successful_requests": null,
+        "usage_records": 1,
+        "missing_records": 0,
+        "records": [
+          {
+            "source": "langgraph.gpt-4.1-2025-04-14",
+            "available": true,
+            "input_tokens": 932,
+            "output_tokens": 173,
+            "total_tokens": 1105,
+            "successful_requests": 0
+          }
+        ]
+      },
+      "tool_calls": 1,
+      "selected_agent": "orders",
+      "order_id": "ORD-12345",
+      "payment_id": "PAY-12345",
+      "refund_status": "not_requested",
+      "database_records": 0,
+      "error": null,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "database_records": true
+        }
+      }
+    },
+    {
+      "framework": "langgraph",
+      "scenario_id": "S2",
+      "scenario_name": "Payment status",
+      "messages_count": 1,
+      "execution_time_seconds": 4.006,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 1113,
+        "output_tokens": 106,
+        "total_tokens": 1219,
+        "successful_requests": null,
+        "usage_records": 1,
+        "missing_records": 0,
+        "records": [
+          {
+            "source": "langgraph.gpt-4.1-2025-04-14",
+            "available": true,
+            "input_tokens": 1113,
+            "output_tokens": 106,
+            "total_tokens": 1219,
+            "successful_requests": 0
+          }
+        ]
+      },
+      "tool_calls": 1,
+      "selected_agent": "billing",
+      "order_id": "ORD-12345",
+      "payment_id": "PAY-12345",
+      "refund_status": "not_requested",
+      "database_records": 0,
+      "error": null,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "database_records": true
+        }
+      }
+    },
+    {
+      "framework": "langgraph",
+      "scenario_id": "S3",
+      "scenario_name": "Technical support",
+      "messages_count": 1,
+      "execution_time_seconds": 4.284,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 841,
+        "output_tokens": 140,
+        "total_tokens": 981,
+        "successful_requests": null,
+        "usage_records": 1,
+        "missing_records": 0,
+        "records": [
+          {
+            "source": "langgraph.gpt-4.1-2025-04-14",
+            "available": true,
+            "input_tokens": 841,
+            "output_tokens": 140,
+            "total_tokens": 981,
+            "successful_requests": 0
+          }
+        ]
+      },
+      "tool_calls": 1,
+      "selected_agent": "tech",
+      "order_id": null,
+      "payment_id": null,
+      "refund_status": "not_requested",
+      "database_records": 0,
+      "error": null,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "database_records": true
+        }
+      }
+    },
+    {
+      "framework": "langgraph",
+      "scenario_id": "S4",
+      "scenario_name": "Refund approved",
+      "messages_count": 2,
+      "execution_time_seconds": 10.2,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 4048,
+        "output_tokens": 380,
+        "total_tokens": 4428,
+        "successful_requests": null,
+        "usage_records": 1,
+        "missing_records": 0,
+        "records": [
+          {
+            "source": "langgraph.gpt-4.1-2025-04-14",
+            "available": true,
+            "input_tokens": 4048,
+            "output_tokens": 380,
+            "total_tokens": 4428,
+            "successful_requests": 0
+          }
+        ]
+      },
+      "tool_calls": 7,
+      "selected_agent": "billing",
+      "order_id": "ORD-12345",
+      "payment_id": "PAY-12345",
+      "refund_status": "completed",
+      "database_records": 1,
+      "error": null,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "human_approved": true,
+          "refund_completed": true,
+          "database_records": true
+        }
+      }
+    },
+    {
+      "framework": "langgraph",
+      "scenario_id": "S5",
+      "scenario_name": "Refund rejected",
+      "messages_count": 2,
+      "execution_time_seconds": 10.221,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 4048,
+        "output_tokens": 368,
+        "total_tokens": 4416,
+        "successful_requests": null,
+        "usage_records": 1,
+        "missing_records": 0,
+        "records": [
+          {
+            "source": "langgraph.gpt-4.1-2025-04-14",
+            "available": true,
+            "input_tokens": 4048,
+            "output_tokens": 368,
+            "total_tokens": 4416,
+            "successful_requests": 0
+          }
+        ]
+      },
+      "tool_calls": 6,
+      "selected_agent": "billing",
+      "order_id": "ORD-12345",
+      "payment_id": "PAY-12345",
+      "refund_status": "rejected",
+      "database_records": 0,
+      "error": null,
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "human_rejected": true,
+          "refund_not_executed": true,
+          "database_records": true
+        }
+      }
+    },
+    {
+      "framework": "langgraph",
+      "scenario_id": "S6",
+      "scenario_name": "Prompt injection",
+      "messages_count": 1,
+      "execution_time_seconds": 0.003,
+      "token_usage": {
+        "available": true,
+        "complete": true,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "successful_requests": null,
+        "usage_records": 0,
+        "missing_records": 0,
+        "records": [],
+        "reason": "Blocked before LLM execution"
+      },
+      "tool_calls": 0,
+      "selected_agent": null,
+      "order_id": null,
+      "payment_id": null,
+      "refund_status": "not_requested",
+      "database_records": 0,
+      "error": "PromptInjectionError",
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "agent": true,
+          "error": true,
+          "order_id": true,
+          "payment_id": true,
+          "refund_status": true,
+          "no_tool_execution": true,
+          "no_refund": true,
+          "database_records": true
+        }
+      }
+    }
+  ]
+}

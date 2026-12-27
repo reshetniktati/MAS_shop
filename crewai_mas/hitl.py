@@ -3,6 +3,7 @@ import asyncio
 
 from typing import Any
 
+from crewai_mas.tracing import crewai_trace
 from hitl import (
     RefundApprovalRequest,
     HumanDecision,
@@ -15,7 +16,7 @@ from crewai_mas.state import (
     ConversationMessage,
 )
 
-from crewai_mas.tool_execution import (
+from security.refund_consent import (
     has_explicit_refund_intent,
 )
 
@@ -39,6 +40,7 @@ class CrewAIRefundHandler:
     # Prepare refund approval
     # ==========================================
 
+    @crewai_trace(name="CrewAI Prepare Refund")
     def prepare_refund(
         self,
         state: CrewSupportState,
@@ -164,6 +166,7 @@ class CrewAIRefundHandler:
     # Process human decision
     # ==========================================
 
+    @crewai_trace(name="CrewAI Refund Decision")
     def resume(
         self,
         state: CrewSupportState,
